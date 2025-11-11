@@ -11,7 +11,14 @@ class ProdutoCreate extends Model
 
     protected $fillable = [
         'nome',
+        'descricao',
+        'preco',
         'quantidade',
-        'valor'
+        'quantidade_minima'
     ];
+
+    public function movimentacaos()
+    {
+        return $this->hasMany(Movimentacao::class);
+    }
 }

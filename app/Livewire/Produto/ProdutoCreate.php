@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Produto;
 
+use App\Models\ProdutoCreate as ModelsProdutoCreate;
 use Livewire\Component;
 
 class ProdutoCreate extends Component
@@ -9,28 +10,19 @@ class ProdutoCreate extends Component
     public $nome;
     public $quantidade;
     public $valor;
-
-    protected $rules = [
-        'name' => 'required',
-        'quantidade' => 'required|integer',
-        'valor' => 'required|decimal'
-    ];
-
-    protected $messages = [
-        'name.required' => 'Campo Obrigatório',
-        'quantidade.required' => 'Campo Obrigatório',
-        'quantidade.integer' => 'O campo é necessario com um número inteiro',
-        'valor.required' => 'Campo Obrigatório',
-        'valor.decimal' => 'O número deve estar em decimal'
-    ];
+    public $descricao;
+    public $preco;
+    public $quantidade_minima;
 
     public function store(){
-        $this->validate();
 
-        ProdutoCreate::create([
+        ModelsProdutoCreate::create([
             'nome' => $this->nome,
             'quantidade' => $this->quantidade,
             'valor' => $this->valor,
+            'descricao' => $this->descricao,
+            'preco' => $this->preco,
+            'quantidade_minima' => $this->quantidade_minima
         ]);
 
         session()->flash('success', 'Cadastrado');

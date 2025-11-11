@@ -6,6 +6,8 @@ use Livewire\Component;
 
 class ProdutoIndex extends Component
 {
+
+    public $search = '';
     
     public function render()
     {
